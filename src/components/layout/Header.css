@@ -122,7 +122,8 @@
   transition: color 0.2s ease;
 }
 
-.header__link:hover {
+.header__link:hover,
+.header__link--active {
   color: var(--color-brand);
 }
 

@@ -45,6 +45,17 @@
   color: var(--color-muted);
 }
 
+.featured__more {
+  margin-top: var(--space-8);
+  text-align: center;
+}
+
+.featured__more-link {
+  font-weight: 600;
+  color: var(--color-brand);
+  text-decoration: underline;
+}
+
 @media (min-width: 768px) {
   .featured {
     padding-block: var(--space-16);

@@ -16,6 +16,7 @@
 
 .property-card__media {
   position: relative;
+  display: block;
 }
 
 .property-card__image {
@@ -49,6 +50,10 @@
 
 .property-card__title {
   font-size: 1.05rem;
+}
+
+.property-card__title-link:hover {
+  color: var(--color-brand);
 }
 
 .property-card__location {

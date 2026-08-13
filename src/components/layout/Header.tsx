@@ -1,11 +1,17 @@
 import { useEffect, useState } from 'react'
+import { Link, NavLink as RouterNavLink, useLocation } from 'react-router-dom'
 import { Container } from '../ui/Container'
 import { LinkButton } from '../ui/Button'
-import { navLinks, siteConfig } from '../../data/site'
+import { navLinks, siteConfig, telHref } from '../../data/site'
 import './Header.css'
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const location = useLocation()
+
+  useEffect(() => {
+    setMenuOpen(false)
+  }, [location])
 
   useEffect(() => {
     if (!menuOpen) {
@@ -25,12 +31,12 @@ export function Header() {
   return (
     <header className="header">
       <Container className="header__inner">
-        <a className="header__brand" href="#home" onClick={() => setMenuOpen(false)}>
+        <Link className="header__brand" to="/">
           <span className="header__mark" aria-hidden="true">
             {siteConfig.shortName}
           </span>
           <span className="header__name">{siteConfig.name}</span>
-        </a>
+        </Link>
 
         <button
           className="header__toggle"
@@ -49,18 +55,20 @@ export function Header() {
         >
           <ul className="header__links">
             {navLinks.map((link) => (
-              <li key={link.href}>
-                <a className="header__link" href={link.href} onClick={() => setMenuOpen(false)}>
+              <li key={link.to}>
+                <RouterNavLink
+                  className={({ isActive }) =>
+                    isActive && !link.to.includes('#') ? 'header__link header__link--active' : 'header__link'
+                  }
+                  to={link.to}
+                  end={link.to === '/'}
+                >
                   {link.label}
-                </a>
+                </RouterNavLink>
               </li>
             ))}
           </ul>
-          <LinkButton
-            className="header__cta"
-            href={`tel:${siteConfig.phone.replace(/\s/g, '')}`}
-            onClick={() => setMenuOpen(false)}
-          >
+          <LinkButton className="header__cta" href={telHref(siteConfig.phone)}>
             Call {siteConfig.phone}
           </LinkButton>
         </nav>

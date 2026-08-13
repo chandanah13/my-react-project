@@ -1,5 +1,6 @@
+import { Link } from 'react-router-dom'
 import { Container } from '../ui/Container'
-import { navLinks, siteConfig } from '../../data/site'
+import { navLinks, siteConfig, telHref } from '../../data/site'
 import './Footer.css'
 
 export function Footer() {
@@ -15,10 +16,10 @@ export function Footer() {
           <h3 className="footer__title">Explore</h3>
           <ul className="footer__list">
             {navLinks.map((link) => (
-              <li key={link.href}>
-                <a className="footer__link" href={link.href}>
+              <li key={link.to}>
+                <Link className="footer__link" to={link.to}>
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -28,7 +29,7 @@ export function Footer() {
           <h3 className="footer__title">Reach us</h3>
           <ul className="footer__list">
             <li>
-              <a className="footer__link" href={`tel:${siteConfig.phone.replace(/\s/g, '')}`}>
+              <a className="footer__link" href={telHref(siteConfig.phone)}>
                 {siteConfig.phone}
               </a>
             </li>

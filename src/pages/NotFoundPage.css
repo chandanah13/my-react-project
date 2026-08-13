@@ -1,0 +1,29 @@
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-16);
+  text-align: center;
+}
+
+.not-found__code {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.not-found__title {
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.2rem);
+}
+
+.not-found__text {
+  max-width: 46ch;
+  color: var(--color-muted);
+}
+
+.not-found__link {
+  font-weight: 600;
+  color: var(--color-brand);
+  text-decoration: underline;
+}

@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Container } from '../ui/Container'
 import { SectionHeading } from '../ui/SectionHeading'
-import { PropertyCard } from './PropertyCard'
+import { PropertyCard } from '../property/PropertyCard'
 import { featuredProperties } from '../../data/properties'
 import type { PropertyType } from '../../types'
 import './FeaturedProperties.css'
@@ -60,6 +61,12 @@ export function FeaturedProperties() {
             source it.
           </p>
         )}
+
+        <p className="featured__more">
+          <Link className="featured__more-link" to="/properties">
+            See all properties
+          </Link>
+        </p>
       </Container>
     </section>
   )

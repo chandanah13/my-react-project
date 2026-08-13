@@ -1,13 +1,13 @@
 export interface NavLink {
   label: string
-  href: string
+  to: string
 }
 
 export const navLinks: NavLink[] = [
-  { label: 'Home', href: '#home' },
-  { label: 'Properties', href: '#properties' },
-  { label: 'Why Us', href: '#why-us' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', to: '/' },
+  { label: 'Properties', to: '/properties' },
+  { label: 'Why Us', to: '/#why-us' },
+  { label: 'Contact', to: '/#contact' },
 ]
 
 export const siteConfig = {
@@ -43,3 +43,11 @@ export const siteConfig = {
     },
   ],
 } as const
+
+export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, '')}`
+
+export const whatsappHref = (phone: string, message: string) =>
+  `https://wa.me/${phone.replace(/[^\d]/g, '')}?text=${encodeURIComponent(message)}`
+
+export const mapsHref = (query: string) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`

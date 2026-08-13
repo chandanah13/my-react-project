@@ -1,25 +1,19 @@
-import { Header } from './components/layout/Header'
-import { Footer } from './components/layout/Footer'
-import { Hero } from './components/sections/Hero'
-import { FeaturedProperties } from './components/sections/FeaturedProperties'
-import { WhyUs } from './components/sections/WhyUs'
-import { Contact } from './components/sections/Contact'
-import './App.css'
+import { Route, Routes } from 'react-router-dom'
+import { Layout } from './components/layout/Layout'
+import { HomePage } from './pages/HomePage'
+import { PropertiesPage } from './pages/PropertiesPage'
+import { PropertyDetailsPage } from './pages/PropertyDetailsPage'
+import { NotFoundPage } from './pages/NotFoundPage'
 
 export default function App() {
   return (
-    <div className="app">
-      <a className="app__skip-link" href="#main">
-        Skip to content
-      </a>
-      <Header />
-      <main id="main">
-        <Hero />
-        <FeaturedProperties />
-        <WhyUs />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<HomePage />} />
+        <Route path="properties" element={<PropertiesPage />} />
+        <Route path="properties/:slug" element={<PropertyDetailsPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   )
 }

@@ -1,5 +1,5 @@
+import { Link } from 'react-router-dom'
 import { Container } from '../ui/Container'
-import { LinkButton } from '../ui/Button'
 import { siteConfig } from '../../data/site'
 import './Hero.css'
 
@@ -15,12 +15,12 @@ export function Hero() {
           <p className="hero__lead">{siteConfig.description}</p>
 
           <div className="hero__actions">
-            <LinkButton href="#properties" variant="secondary">
+            <Link className="button button--secondary" to="/properties">
               Browse properties
-            </LinkButton>
-            <LinkButton href="#contact" variant="ghost">
+            </Link>
+            <a className="button button--ghost" href="#contact">
               Book a site visit
-            </LinkButton>
+            </a>
           </div>
 
           <dl className="hero__stats">
@@ -40,11 +40,11 @@ export function Hero() {
             alt="Sunlit modern home exterior with a paved driveway"
             loading="eager"
           />
-          <div className="hero__card">
+          <Link className="hero__card" to="/properties/krishna-elite-3bhk-whitefield">
             <p className="hero__card-label">Now selling</p>
             <p className="hero__card-title">Krishna Elite, Whitefield</p>
             <p className="hero__card-meta">3 BHK · 1,680 sqft · ₹1.35 Cr onwards</p>
-          </div>
+          </Link>
         </div>
       </Container>
     </section>
