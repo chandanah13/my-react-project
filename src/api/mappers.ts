@@ -1,0 +1,28 @@
+import type { ApiProperty, Property } from '../types'
+
+export const toProperty = (item: ApiProperty): Property => ({
+  id: item._id,
+  slug: item.slug,
+  title: item.title,
+  type: item.propertyType,
+  status: item.status,
+  price: item.price,
+  priceLabel: item.priceLabel,
+  location: item.locality,
+  city: item.city,
+  address: item.address,
+  mapsUrl: item.googleMapsUrl,
+  contactName: item.contactName,
+  contactPhone: item.contactNumber,
+  whatsappPhone: item.whatsappNumber,
+  bedrooms: item.bedrooms,
+  bathrooms: item.bathrooms,
+  areaSqft: item.areaSqft,
+  furnishing: item.furnishing,
+  possession: item.possession,
+  description: item.description,
+  images: item.images,
+  featured: item.featured,
+  highlights: item.highlights,
+  amenities: item.amenities,
+})

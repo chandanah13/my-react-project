@@ -4,20 +4,42 @@ import { Badge } from '../components/ui/Badge'
 import { LinkButton } from '../components/ui/Button'
 import { ImageGallery } from '../components/property/ImageGallery'
 import { PropertyCard } from '../components/property/PropertyCard'
-import { getPropertyBySlug, getSimilarProperties } from '../data/properties'
-import { mapsHref, telHref, whatsappHref } from '../data/site'
+import { telHref, whatsappHref } from '../data/site'
+import { useProperty } from '../hooks/useProperty'
+import { useProperties } from '../hooks/useProperties'
 import { NotFoundPage } from './NotFoundPage'
 import './PropertyDetailsPage.css'
 
 export function PropertyDetailsPage() {
   const { slug } = useParams()
-  const property = slug ? getPropertyBySlug(slug) : undefined
+  const { property, loading, notFound, error } = useProperty(slug)
+  const { properties: sameType } = useProperties({ propertyType: property?.type, limit: 4 })
 
-  if (!property) {
+  if (loading) {
+    return (
+      <div className="details">
+        <Container>
+          <p className="details__text">Loading property…</p>
+        </Container>
+      </div>
+    )
+  }
+
+  if (notFound || !property) {
     return <NotFoundPage />
   }
 
-  const similar = getSimilarProperties(property)
+  if (error) {
+    return (
+      <div className="details">
+        <Container>
+          <p className="details__text">{error}</p>
+        </Container>
+      </div>
+    )
+  }
+
+  const similar = sameType.filter((item) => item.id !== property.id).slice(0, 3)
   const facts = [
     { label: 'Type', value: property.type },
     { label: 'Status', value: property.status },
@@ -85,7 +107,7 @@ export function PropertyDetailsPage() {
               <p className="details__text">{property.address}</p>
               <a
                 className="details__map-link"
-                href={mapsHref(property.mapQuery)}
+                href={property.mapsUrl}
                 target="_blank"
                 rel="noreferrer"
               >
@@ -114,7 +136,7 @@ export function PropertyDetailsPage() {
                 <LinkButton
                   variant="secondary"
                   href={whatsappHref(
-                    property.contactPhone,
+                    property.whatsappPhone,
                     `Hi, I am interested in ${property.title} (${property.id}).`,
                   )}
                   target="_blank"

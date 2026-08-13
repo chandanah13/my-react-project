@@ -8,44 +8,9 @@ import {
   type PropertyFilterValues,
   type SortOption,
 } from '../components/property/filterOptions'
-import { properties } from '../data/properties'
-import type { Property, PropertyStatus, PropertyType } from '../types'
+import { useProperties } from '../hooks/useProperties'
+import type { PropertyStatus, PropertyType } from '../types'
 import './PropertiesPage.css'
-
-const matchesSearch = (property: Property, search: string) => {
-  const term = search.trim().toLowerCase()
-  if (!term) {
-    return true
-  }
-
-  return [
-    property.title,
-    property.location,
-    property.city,
-    property.address,
-    property.type,
-    property.status,
-    ...property.highlights,
-  ]
-    .join(' ')
-    .toLowerCase()
-    .includes(term)
-}
-
-const sortProperties = (list: Property[], sort: SortOption) => {
-  const sorted = [...list]
-
-  switch (sort) {
-    case 'price-asc':
-      return sorted.sort((a, b) => a.price - b.price)
-    case 'price-desc':
-      return sorted.sort((a, b) => b.price - a.price)
-    case 'area-desc':
-      return sorted.sort((a, b) => b.areaSqft - a.areaSqft)
-    default:
-      return sorted.sort((a, b) => Number(b.featured) - Number(a.featured))
-  }
-}
 
 export function PropertiesPage() {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -61,17 +26,19 @@ export function PropertiesPage() {
     [searchParams],
   )
 
-  const visibleProperties = useMemo(() => {
-    const filtered = properties.filter(
-      (property) =>
-        matchesSearch(property, filters.search) &&
-        (filters.type === 'All' || property.type === filters.type) &&
-        (filters.status === 'All' || property.status === filters.status) &&
-        (filters.bedrooms === 0 || property.bedrooms >= filters.bedrooms),
-    )
+  const query = useMemo(
+    () => ({
+      search: filters.search.trim() || undefined,
+      propertyType: filters.type === 'All' ? undefined : filters.type,
+      status: filters.status === 'All' ? undefined : filters.status,
+      bedrooms: filters.bedrooms > 0 ? filters.bedrooms : undefined,
+      sort: filters.sort,
+      limit: 100,
+    }),
+    [filters],
+  )
 
-    return sortProperties(filtered, filters.sort)
-  }, [filters])
+  const { properties: visibleProperties, loading, error } = useProperties(query)
 
   const handleChange = (next: PropertyFilterValues) => {
     const params = new URLSearchParams()
@@ -115,7 +82,11 @@ export function PropertiesPage() {
           onReset={() => setSearchParams(new URLSearchParams(), { replace: true })}
         />
 
-        {visibleProperties.length > 0 ? (
+        {loading ? (
+          <p className="properties-page__empty">Loading properties…</p>
+        ) : error ? (
+          <p className="properties-page__empty">{error}</p>
+        ) : visibleProperties.length > 0 ? (
           <div className="properties-page__grid">
             {visibleProperties.map((property) => (
               <PropertyCard key={property.id} property={property} />

@@ -10,7 +10,7 @@ interface PropertyCardProps {
 const formatArea = (areaSqft: number) => `${areaSqft.toLocaleString('en-IN')} sqft`
 
 export function PropertyCard({ property }: PropertyCardProps) {
-  const cover = property.images[0]
+  const cover = property.images[0] ?? { url: '', alt: property.title }
 
   return (
     <article className="property-card">

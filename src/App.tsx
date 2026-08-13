@@ -1,9 +1,13 @@
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/layout/Layout'
 import { HomePage } from './pages/HomePage'
 import { PropertiesPage } from './pages/PropertiesPage'
 import { PropertyDetailsPage } from './pages/PropertyDetailsPage'
 import { NotFoundPage } from './pages/NotFoundPage'
+import { AdminLoginPage } from './pages/admin/AdminLoginPage'
+import { AdminPropertiesPage } from './pages/admin/AdminPropertiesPage'
+import { AdminPropertyFormPage } from './pages/admin/AdminPropertyFormPage'
+import { RequireAdmin } from './pages/admin/RequireAdmin'
 
 export default function App() {
   return (
@@ -12,6 +16,13 @@ export default function App() {
         <Route index element={<HomePage />} />
         <Route path="properties" element={<PropertiesPage />} />
         <Route path="properties/:slug" element={<PropertyDetailsPage />} />
+        <Route path="admin" element={<Navigate to="/admin/properties" replace />} />
+        <Route path="admin/login" element={<AdminLoginPage />} />
+        <Route element={<RequireAdmin />}>
+          <Route path="admin/properties" element={<AdminPropertiesPage />} />
+          <Route path="admin/properties/new" element={<AdminPropertyFormPage />} />
+          <Route path="admin/properties/:id" element={<AdminPropertyFormPage />} />
+        </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

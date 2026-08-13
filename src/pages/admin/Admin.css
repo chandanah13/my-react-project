@@ -1,0 +1,240 @@
+.admin {
+  min-height: calc(100vh - var(--header-height));
+  padding: 40px 0 72px;
+}
+
+.admin__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.admin__title {
+  margin: 0;
+  font-size: 1.65rem;
+  color: var(--color-ink);
+}
+
+.admin__subtitle {
+  margin: 4px 0 0;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.admin__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.admin__panel {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 24px;
+}
+
+.admin__notice {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  background-color: var(--color-accent-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-ink);
+}
+
+.admin__notice--error {
+  background-color: #fdecec;
+  border-color: #f2c2c2;
+  color: #86231f;
+}
+
+.admin__table-wrap {
+  overflow-x: auto;
+}
+
+.admin__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  min-width: 860px;
+}
+
+.admin__table th,
+.admin__table td {
+  text-align: left;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: top;
+}
+
+.admin__table th {
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.admin__row-title {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.admin__row-meta {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.admin__flag {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  border: 1px solid var(--color-border);
+  background-color: #f3f2ee;
+  color: var(--color-muted);
+}
+
+.admin__flag--on {
+  background-color: var(--color-accent-bg);
+  border-color: var(--color-gold);
+  color: #7a5710;
+}
+
+.admin__row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin__link-button {
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  color: var(--color-ink);
+  text-decoration: none;
+  display: inline-block;
+}
+
+.admin__link-button:hover {
+  border-color: var(--color-brand);
+  color: var(--color-brand);
+}
+
+.admin__link-button--danger:hover {
+  border-color: #b03b34;
+  color: #b03b34;
+}
+
+.admin__form {
+  display: grid;
+  gap: 18px;
+}
+
+.admin__grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.admin__field {
+  display: grid;
+  gap: 6px;
+}
+
+.admin__field label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.admin__field input,
+.admin__field select,
+.admin__field textarea {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.admin__field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.admin__field input:focus,
+.admin__field select:focus,
+.admin__field textarea:focus {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 1px;
+}
+
+.admin__checkboxes {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.admin__checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+}
+
+.admin__images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.admin__image {
+  width: 132px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: var(--color-surface);
+}
+
+.admin__image img {
+  width: 100%;
+  height: 88px;
+  object-fit: cover;
+  display: block;
+}
+
+.admin__image button {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  background-color: transparent;
+  padding: 6px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  color: var(--color-muted);
+}
+
+.admin__image button:hover {
+  color: #b03b34;
+}
+
+.admin__login {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.admin__hint {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  margin: 0;
+}

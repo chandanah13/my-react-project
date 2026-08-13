@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { Container } from '../ui/Container'
 import { SectionHeading } from '../ui/SectionHeading'
 import { PropertyCard } from '../property/PropertyCard'
-import { featuredProperties } from '../../data/properties'
+import { useProperties } from '../../hooks/useProperties'
 import type { PropertyType } from '../../types'
 import './FeaturedProperties.css'
 
@@ -14,12 +14,17 @@ const filters: Filter[] = ['All', 'Apartment', 'Villa', 'Plot', 'Commercial']
 export function FeaturedProperties() {
   const [activeFilter, setActiveFilter] = useState<Filter>('All')
 
+  const { properties: featuredProperties, loading, error } = useProperties({
+    featured: true,
+    limit: 6,
+  })
+
   const visibleProperties = useMemo(
     () =>
       activeFilter === 'All'
         ? featuredProperties
         : featuredProperties.filter((property) => property.type === activeFilter),
-    [activeFilter],
+    [activeFilter, featuredProperties],
   )
 
   return (
@@ -49,7 +54,11 @@ export function FeaturedProperties() {
           ))}
         </div>
 
-        {visibleProperties.length > 0 ? (
+        {loading ? (
+          <p className="featured__empty">Loading featured listings…</p>
+        ) : error ? (
+          <p className="featured__empty">{error}</p>
+        ) : visibleProperties.length > 0 ? (
           <div className="featured__grid">
             {visibleProperties.map((property) => (
               <PropertyCard key={property.id} property={property} />
