@@ -19,7 +19,7 @@ import type {
 } from '../../types'
 import './Admin.css'
 
-const propertyTypes: PropertyType[] = ['Apartment', 'Villa', 'Plot', 'Commercial']
+const propertyTypes: PropertyType[] = ['Land', 'Apartment', 'Villa', 'Plot', 'Commercial']
 const listingTypes: ListingType[] = ['Sale', 'Rent']
 const statuses: PropertyStatus[] = ['For Sale', 'For Rent', 'Sold', 'New Launch']
 const furnishings: Furnishing[] = [

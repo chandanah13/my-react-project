@@ -1,6 +1,6 @@
 export type PropertyStatus = 'For Sale' | 'For Rent' | 'Sold' | 'New Launch'
 
-export type PropertyType = 'Apartment' | 'Villa' | 'Plot' | 'Commercial'
+export type PropertyType = 'Land' | 'Apartment' | 'Villa' | 'Plot' | 'Commercial'
 
 export type ListingType = 'Sale' | 'Rent'
 

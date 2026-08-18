@@ -16,9 +16,9 @@ export interface CategoryConfig {
 }
 
 /**
- * The backend property type enum is Apartment | Villa | Plot | Commercial, so land parcels and
- * empty sites both arrive as `Plot`. They are separated here by looking for land wording in the
- * listing, which keeps the API contract untouched.
+ * Land parcels are stored with propertyType `Land`. Older listings were created before that type
+ * existed and arrive as `Plot`, so land wording in the listing is used as a fallback to keep them
+ * in the right category.
  */
 const landKeywords = ['land', 'farm', 'agricultur', 'acre', 'estate', 'orchard']
 
@@ -39,7 +39,7 @@ export const categories: CategoryConfig[] = [
       'Acreage on the outskirts of Bengaluru — agricultural, converted and farmhouse land with verified survey numbers, clear titles and road access.',
     image:
       'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=70',
-    propertyTypes: ['Plot'],
+    propertyTypes: ['Land'],
     showRoomFacts: false,
   },
   {
@@ -72,6 +72,9 @@ export const getCategory = (slug: string): CategoryConfig | undefined =>
   categories.find((category) => category.slug === slug)
 
 export const categoryOf = (property: Property): CategorySlug => {
+  if (property.type === 'Land') {
+    return 'land'
+  }
   if (property.type !== 'Plot') {
     return 'buildings'
   }

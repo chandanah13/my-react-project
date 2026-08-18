@@ -105,6 +105,10 @@ Admin routes require `Authorization: Bearer <token>`.
 | PATCH | `/api/admin/properties/:id/feature` | admin | Mark featured |
 | PATCH | `/api/admin/properties/:id/unfeature` | admin | Unmark featured |
 | POST | `/api/admin/properties/images` | admin | Upload images (`multipart/form-data`, field `images`, max 10 × 5 MB) to Cloudinary; returns URLs |
+| DELETE | `/api/admin/properties/images` | admin | Remove a Cloudinary image (`{ "publicId": "..." }`) |
+
+`propertyType` is `Land | Apartment | Villa | Plot | Commercial`. Land listings are managed from
+`/admin/land` (list, add/edit, publish, feature, delete) and appear on the public `/land` category.
 
 Query parameters on the listing endpoints: `search`, `city`, `locality`, `propertyType`,
 `listingType`, `status`, `minPrice`, `maxPrice`, `bedrooms`, `featured`, `published`, `sort`

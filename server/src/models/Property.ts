@@ -1,6 +1,6 @@
 import { Schema, model, type HydratedDocument } from 'mongoose'
 
-export const propertyTypes = ['Apartment', 'Villa', 'Plot', 'Commercial'] as const
+export const propertyTypes = ['Land', 'Apartment', 'Villa', 'Plot', 'Commercial'] as const
 export const listingTypes = ['Sale', 'Rent'] as const
 export const propertyStatuses = ['For Sale', 'For Rent', 'Sold', 'New Launch'] as const
 export const furnishings = [

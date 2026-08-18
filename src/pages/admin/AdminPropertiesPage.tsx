@@ -70,6 +70,9 @@ export function AdminPropertiesPage() {
             <Link className="button button--primary" to="/admin/properties/new">
               Add property
             </Link>
+            <Link className="admin__link-button" to="/admin/land">
+              Land management
+            </Link>
             <Button variant="ghost" type="button" onClick={logout}>
               Sign out
             </Button>

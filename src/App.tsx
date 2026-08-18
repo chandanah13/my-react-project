@@ -5,6 +5,8 @@ import { PropertiesPage } from './pages/PropertiesPage'
 import { PropertyDetailsPage } from './pages/PropertyDetailsPage'
 import { CategoryPage } from './pages/CategoryPage'
 import { NotFoundPage } from './pages/NotFoundPage'
+import { AdminLandFormPage } from './pages/admin/AdminLandFormPage'
+import { AdminLandPage } from './pages/admin/AdminLandPage'
 import { AdminLoginPage } from './pages/admin/AdminLoginPage'
 import { AdminPropertiesPage } from './pages/admin/AdminPropertiesPage'
 import { AdminPropertyFormPage } from './pages/admin/AdminPropertyFormPage'
@@ -26,6 +28,9 @@ export default function App() {
           <Route path="admin/properties" element={<AdminPropertiesPage />} />
           <Route path="admin/properties/new" element={<AdminPropertyFormPage />} />
           <Route path="admin/properties/:id" element={<AdminPropertyFormPage />} />
+          <Route path="admin/land" element={<AdminLandPage />} />
+          <Route path="admin/land/new" element={<AdminLandFormPage />} />
+          <Route path="admin/land/:id" element={<AdminLandFormPage />} />
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Route>

@@ -1,6 +1,7 @@
 import { Router } from 'express'
 import {
   createProperty,
+  deleteImage,
   deleteProperty,
   getAdminProperties,
   getAdminProperty,
@@ -21,6 +22,7 @@ adminPropertyRoutes.use(authenticateAdmin)
 adminPropertyRoutes.get('/', getAdminProperties)
 adminPropertyRoutes.post('/', validate(createPropertySchema), createProperty)
 adminPropertyRoutes.post('/images', uploadImages, uploadImagesController)
+adminPropertyRoutes.delete('/images', deleteImage)
 adminPropertyRoutes.get('/:id', getAdminProperty)
 adminPropertyRoutes.put('/:id', validate(updatePropertySchema), updateProperty)
 adminPropertyRoutes.delete('/:id', deleteProperty)

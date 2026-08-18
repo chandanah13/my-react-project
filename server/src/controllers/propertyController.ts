@@ -6,7 +6,7 @@ import {
   setPropertyFlag,
   updateProperty as updatePropertyRecord,
 } from '../services/propertyService.js'
-import { uploadPropertyImages } from '../services/cloudinaryService.js'
+import { deletePropertyImage, uploadPropertyImages } from '../services/cloudinaryService.js'
 import { ApiError } from '../utils/apiError.js'
 import { sendSuccess } from '../utils/apiResponse.js'
 import { asyncHandler } from '../utils/asyncHandler.js'
@@ -80,6 +80,17 @@ export const setFeatured = (featured: boolean) =>
     const property = await setPropertyFlag(idParam(req.params), 'featured', featured)
     return sendSuccess(res, property)
   })
+
+export const deleteImage = asyncHandler(async (req, res) => {
+  const { publicId } = (req.body ?? {}) as { publicId?: string }
+
+  if (!publicId) {
+    throw ApiError.badRequest('publicId is required')
+  }
+
+  await deletePropertyImage(publicId)
+  return sendSuccess(res, { publicId, deleted: true })
+})
 
 export const uploadImages = asyncHandler(async (req, res) => {
   const files = (req.files as Express.Multer.File[] | undefined) ?? []

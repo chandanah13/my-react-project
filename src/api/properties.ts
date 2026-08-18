@@ -123,6 +123,14 @@ export const setAdminPropertyFeatured = async (
   return data
 }
 
+export const deleteAdminPropertyImage = async (token: string, publicId: string): Promise<void> => {
+  await request('/admin/properties/images', {
+    method: 'DELETE',
+    token,
+    body: { publicId },
+  })
+}
+
 export const uploadAdminPropertyImages = async (
   token: string,
   files: File[],
