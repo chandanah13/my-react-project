@@ -1,0 +1,76 @@
+.about {
+  padding-block: var(--space-16);
+  background-color: var(--color-surface);
+}
+
+.about__inner {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.about__media {
+  position: relative;
+}
+
+.about__image {
+  width: 100%;
+  height: clamp(260px, 40vw, 440px);
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.about__badge {
+  position: absolute;
+  right: var(--space-4);
+  bottom: calc(-1 * var(--space-4));
+  display: grid;
+  gap: 2px;
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-md);
+  background-color: var(--color-brand);
+  color: #ffffff;
+  box-shadow: var(--shadow-md);
+  text-align: center;
+}
+
+.about__badge-value {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--color-accent);
+}
+
+.about__badge-label {
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.about__content {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.about__content .section-heading {
+  margin-bottom: 0;
+}
+
+.about__text {
+  color: var(--color-muted);
+}
+
+.about__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+@media (min-width: 992px) {
+  .about__inner {
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: var(--space-12);
+  }
+}

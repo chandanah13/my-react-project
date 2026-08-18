@@ -1,0 +1,95 @@
+.enquiry {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.enquiry--card {
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+  border-top: 4px solid var(--color-accent);
+}
+
+.enquiry__header {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.enquiry__title {
+  font-size: 1.25rem;
+  color: var(--color-brand);
+}
+
+.enquiry__description {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.enquiry__field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.enquiry__field label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-brand);
+}
+
+.enquiry__field input,
+.enquiry__field select {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  font: inherit;
+  color: var(--color-ink);
+  background-color: #ffffff;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+}
+
+.enquiry__field input:focus,
+.enquiry__field select:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.18);
+}
+
+.enquiry__submit {
+  width: 100%;
+  justify-content: center;
+}
+
+.enquiry__note {
+  font-size: 0.82rem;
+  color: var(--color-muted);
+}
+
+.enquiry__note a {
+  color: var(--color-brand);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.enquiry--plain .enquiry__field input,
+.enquiry--plain .enquiry__field select {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+.enquiry--plain .enquiry__title,
+.enquiry--plain .enquiry__field label {
+  color: #ffffff;
+}
+
+.enquiry--plain .enquiry__description,
+.enquiry--plain .enquiry__note {
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.enquiry--plain .enquiry__note a {
+  color: var(--color-accent);
+}

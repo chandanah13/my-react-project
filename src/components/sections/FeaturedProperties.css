@@ -1,5 +1,6 @@
 .featured {
-  padding-block: var(--space-12);
+  padding-block: var(--space-16);
+  background-color: var(--color-bg);
 }
 
 .featured__filters {
@@ -28,7 +29,8 @@
   color: var(--color-brand);
 }
 
-.featured__filter--active {
+.featured__filter--active,
+.featured__filter--active:hover {
   background-color: var(--color-brand);
   border-color: var(--color-brand);
   color: #ffffff;
@@ -50,14 +52,4 @@
   text-align: center;
 }
 
-.featured__more-link {
-  font-weight: 600;
-  color: var(--color-brand);
-  text-decoration: underline;
-}
 
-@media (min-width: 768px) {
-  .featured {
-    padding-block: var(--space-16);
-  }
-}

@@ -1,10 +1,12 @@
 .header {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 50;
-  background-color: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--color-line);
+  background-color: var(--color-surface);
+  box-shadow: 0 1px 0 var(--color-line);
+}
+
+.header__main {
+  background-color: var(--color-surface);
 }
 
 .header__inner {
@@ -13,32 +15,91 @@
   justify-content: space-between;
   gap: var(--space-4);
   min-height: var(--header-height);
-  position: relative;
+  padding-block: var(--space-3);
 }
 
 .header__brand {
   display: inline-flex;
   align-items: center;
   gap: var(--space-3);
-  font-weight: 700;
 }
 
 .header__mark {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 46px;
+  height: 46px;
+  flex: none;
   border-radius: 12px;
-  background-color: var(--color-brand);
-  color: #ffffff;
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
+  background: linear-gradient(150deg, var(--color-brand) 0%, var(--color-brand-soft) 100%);
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.header__brand-text {
+  display: flex;
+  flex-direction: column;
 }
 
 .header__name {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--color-brand);
+  letter-spacing: 0.01em;
+}
+
+.header__tagline {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.header__phone {
+  display: none;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  background-color: var(--color-brand);
+  color: #ffffff;
+  transition: background-color 0.2s ease;
+}
+
+.header__phone:hover {
+  background-color: var(--color-brand-dark);
+}
+
+.header__phone-icon {
   font-size: 1rem;
-  white-space: nowrap;
+}
+
+.header__phone-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.header__phone-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.header__phone-number {
+  font-size: 0.95rem;
+  font-weight: 700;
 }
 
 .header__toggle {
@@ -60,7 +121,7 @@
   display: block;
   width: 20px;
   height: 2px;
-  background-color: var(--color-ink);
+  background-color: var(--color-brand);
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
@@ -92,69 +153,67 @@
 
 .header__nav {
   display: none;
+  background-color: var(--color-brand);
 }
 
 .header__nav--open {
-  display: flex;
-  position: absolute;
-  top: calc(100% + 1px);
-  left: 0;
-  right: 0;
-  flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--space-6) var(--space-4);
-  background-color: var(--color-surface);
-  border-bottom: 1px solid var(--color-line);
-  box-shadow: var(--shadow-md);
+  display: block;
 }
 
 .header__links {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  padding-block: var(--space-3);
 }
 
 .header__link {
   display: block;
-  padding: var(--space-2) 0;
+  padding: 0.7rem 0;
+  font-size: 0.92rem;
   font-weight: 600;
-  color: var(--color-ink);
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.86);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   transition: color 0.2s ease;
 }
 
 .header__link:hover,
 .header__link--active {
-  color: var(--color-brand);
+  color: var(--color-accent);
 }
 
-.header__cta {
-  align-self: flex-start;
-}
+@media (min-width: 992px) {
+  .header__phone {
+    display: inline-flex;
+  }
 
-@media (min-width: 900px) {
   .header__toggle {
     display: none;
   }
 
   .header__nav,
   .header__nav--open {
-    display: flex;
-    position: static;
-    flex-direction: row;
-    align-items: center;
-    gap: var(--space-8);
-    padding: 0;
-    border: 0;
-    box-shadow: none;
-    background-color: transparent;
+    display: block;
   }
 
   .header__links {
     flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
     gap: var(--space-6);
+    padding-block: 0;
   }
 
-  .header__cta {
-    align-self: center;
+  .header__link {
+    padding: 0.95rem 0;
+    border-bottom: 3px solid transparent;
+    text-transform: uppercase;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+  }
+
+  .header__link:hover,
+  .header__link--active {
+    border-bottom-color: var(--color-accent);
   }
 }

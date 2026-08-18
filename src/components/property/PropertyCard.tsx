@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import type { Property } from '../../types'
 import { Badge } from '../ui/Badge'
+import { categoryLabelOf, categoryOf } from '../../data/categories'
 import './PropertyCard.css'
 
 interface PropertyCardProps {
@@ -11,6 +12,7 @@ const formatArea = (areaSqft: number) => `${areaSqft.toLocaleString('en-IN')} sq
 
 export function PropertyCard({ property }: PropertyCardProps) {
   const cover = property.images[0] ?? { url: '', alt: property.title }
+  const showRoomFacts = categoryOf(property) === 'buildings'
 
   return (
     <article className="property-card">
@@ -18,7 +20,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
         <img className="property-card__image" src={cover.url} alt={cover.alt} loading="lazy" />
         <div className="property-card__badges">
           <Badge tone={property.status === 'Sold' ? 'muted' : 'accent'}>{property.status}</Badge>
-          <Badge tone="brand">{property.type}</Badge>
+          <Badge tone="brand">{categoryLabelOf(property)}</Badge>
         </div>
       </Link>
 
@@ -34,9 +36,10 @@ export function PropertyCard({ property }: PropertyCardProps) {
         </p>
 
         <ul className="property-card__facts">
-          {property.bedrooms > 0 ? <li>{property.bedrooms} Beds</li> : null}
-          {property.bathrooms > 0 ? <li>{property.bathrooms} Baths</li> : null}
+          {showRoomFacts && property.bedrooms > 0 ? <li>{property.bedrooms} Beds</li> : null}
+          {showRoomFacts && property.bathrooms > 0 ? <li>{property.bathrooms} Baths</li> : null}
           <li>{formatArea(property.areaSqft)}</li>
+          <li>{property.type}</li>
         </ul>
 
         <ul className="property-card__highlights">

@@ -3,6 +3,7 @@ import { Layout } from './components/layout/Layout'
 import { HomePage } from './pages/HomePage'
 import { PropertiesPage } from './pages/PropertiesPage'
 import { PropertyDetailsPage } from './pages/PropertyDetailsPage'
+import { CategoryPage } from './pages/CategoryPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { AdminLoginPage } from './pages/admin/AdminLoginPage'
 import { AdminPropertiesPage } from './pages/admin/AdminPropertiesPage'
@@ -16,6 +17,9 @@ export default function App() {
         <Route index element={<HomePage />} />
         <Route path="properties" element={<PropertiesPage />} />
         <Route path="properties/:slug" element={<PropertyDetailsPage />} />
+        <Route path="land" element={<CategoryPage />} />
+        <Route path="empty-sites" element={<CategoryPage />} />
+        <Route path="buildings" element={<CategoryPage />} />
         <Route path="admin" element={<Navigate to="/admin/properties" replace />} />
         <Route path="admin/login" element={<AdminLoginPage />} />
         <Route element={<RequireAdmin />}>

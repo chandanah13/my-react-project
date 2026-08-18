@@ -4,52 +4,58 @@ import { Container } from '../ui/Container'
 import { SectionHeading } from '../ui/SectionHeading'
 import { PropertyCard } from '../property/PropertyCard'
 import { useProperties } from '../../hooks/useProperties'
-import type { PropertyType } from '../../types'
+import { categories, categoryOf, type CategorySlug } from '../../data/categories'
 import './FeaturedProperties.css'
 
-type Filter = 'All' | PropertyType
+type Filter = 'all' | CategorySlug
 
-const filters: Filter[] = ['All', 'Apartment', 'Villa', 'Plot', 'Commercial']
+const filters: { value: Filter; label: string }[] = [
+  { value: 'all', label: 'All' },
+  ...categories.map((category) => ({ value: category.slug as Filter, label: category.shortLabel })),
+]
 
 export function FeaturedProperties() {
-  const [activeFilter, setActiveFilter] = useState<Filter>('All')
+  const [activeFilter, setActiveFilter] = useState<Filter>('all')
 
   const { properties: featuredProperties, loading, error } = useProperties({
     featured: true,
-    limit: 6,
+    limit: 9,
   })
 
   const visibleProperties = useMemo(
     () =>
-      activeFilter === 'All'
+      activeFilter === 'all'
         ? featuredProperties
-        : featuredProperties.filter((property) => property.type === activeFilter),
+        : featuredProperties.filter((property) => categoryOf(property) === activeFilter),
     [activeFilter, featuredProperties],
   )
+
+  const activeLabel =
+    filters.find((filter) => filter.value === activeFilter)?.label.toLowerCase() ?? 'matching'
 
   return (
     <section className="featured" id="properties">
       <Container>
         <SectionHeading
           eyebrow="Featured listings"
-          title="Handpicked properties across Bengaluru"
-          description="A small, curated set of homes, plots and commercial spaces our team has personally verified this month."
+          title="Handpicked land, sites and buildings"
+          description="A curated set of properties our team has personally visited and document-verified this month."
         />
 
-        <div className="featured__filters" role="group" aria-label="Filter properties by type">
+        <div className="featured__filters" role="group" aria-label="Filter properties by category">
           {filters.map((filter) => (
             <button
-              key={filter}
+              key={filter.value}
               type="button"
               className={
-                filter === activeFilter
+                filter.value === activeFilter
                   ? 'featured__filter featured__filter--active'
                   : 'featured__filter'
               }
-              aria-pressed={filter === activeFilter}
-              onClick={() => setActiveFilter(filter)}
+              aria-pressed={filter.value === activeFilter}
+              onClick={() => setActiveFilter(filter.value)}
             >
-              {filter}
+              {filter.label}
             </button>
           ))}
         </div>
@@ -66,13 +72,13 @@ export function FeaturedProperties() {
           </div>
         ) : (
           <p className="featured__empty">
-            No {activeFilter.toLowerCase()} listings right now — tell us what you need and we will
-            source it.
+            No featured {activeLabel} listings right now — tell us what you need and we will source
+            it.
           </p>
         )}
 
         <p className="featured__more">
-          <Link className="featured__more-link" to="/properties">
+          <Link className="button button--outline" to="/properties">
             See all properties
           </Link>
         </p>
