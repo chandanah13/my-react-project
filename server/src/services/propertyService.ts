@@ -1,5 +1,6 @@
 import type { FilterQuery, SortOrder } from 'mongoose'
 import { Property, type PropertyAttrs, type PropertyDocument } from '../models/Property.js'
+import { deletePropertyImage } from './cloudinaryService.js'
 import { ApiError } from '../utils/apiError.js'
 import { buildPriceLabel } from '../utils/price.js'
 import { slugify } from '../utils/slug.js'
@@ -156,7 +157,12 @@ export const updateProperty = async (
 
 export const deleteProperty = async (id: string): Promise<void> => {
   const property = await getPropertyByIdOrSlug(id, false)
+  const publicIds = property.images
+    .map((image) => image.publicId)
+    .filter((publicId): publicId is string => Boolean(publicId))
+
   await property.deleteOne()
+  await Promise.all(publicIds.map((publicId) => deletePropertyImage(publicId)))
 }
 
 export const setPropertyFlag = async (
@@ -168,4 +174,27 @@ export const setPropertyFlag = async (
   property[flag] = value
   await property.save()
   return property
+}
+
+export interface PropertyStats {
+  total: number
+  land: number
+  plots: number
+  commercial: number
+  published: number
+  unpublished: number
+  featured: number
+}
+
+export const getPropertyStats = async (): Promise<PropertyStats> => {
+  const [total, land, plots, commercial, published, featured] = await Promise.all([
+    Property.countDocuments({}),
+    Property.countDocuments({ propertyType: 'Land' }),
+    Property.countDocuments({ propertyType: 'Plot' }),
+    Property.countDocuments({ propertyType: 'Commercial' }),
+    Property.countDocuments({ published: true }),
+    Property.countDocuments({ featured: true }),
+  ])
+
+  return { total, land, plots, commercial, published, unpublished: total - published, featured }
 }

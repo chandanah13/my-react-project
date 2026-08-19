@@ -105,6 +105,15 @@ Admin routes require `Authorization: Bearer <token>`.
 | PATCH | `/api/admin/properties/:id/feature` | admin | Mark featured |
 | PATCH | `/api/admin/properties/:id/unfeature` | admin | Unmark featured |
 | POST | `/api/admin/properties/images` | admin | Upload images (`multipart/form-data`, field `images`, max 10 × 5 MB) to Cloudinary; returns URLs |
+| DELETE | `/api/admin/properties/images` | admin | Remove a Cloudinary image (`{ "publicId": "..." }`) |
+| GET | `/api/admin/properties/stats` | admin | Dashboard counts (total, land, plots, commercial, published, unpublished, featured) |
+
+`propertyType` is `Land | Apartment | Villa | Plot | Commercial`. All types are managed from one
+centralized admin panel: `/admin/dashboard` (counts) and `/admin/properties` (type selector,
+filters, search, add/edit, image management, publish, feature, delete). The add/edit form only
+shows the fields that apply to the selected type — land area for Land, area plus `dimensions` for
+Plot/Lot, and area plus `floors` (with the existing furnishing/possession/amenities fields) for
+Commercial buildings.
 
 Query parameters on the listing endpoints: `search`, `city`, `locality`, `propertyType`,
 `listingType`, `status`, `minPrice`, `maxPrice`, `bedrooms`, `featured`, `published`, `sort`

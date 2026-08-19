@@ -1,7 +1,15 @@
 import { Link } from 'react-router-dom'
 import { Container } from '../ui/Container'
 import { categories } from '../../data/categories'
-import { mapsHref, navLinks, services, siteConfig, socialLinks, telHref } from '../../data/site'
+import {
+  mapsHref,
+  navLinks,
+  services,
+  siteConfig,
+  socialLinks,
+  telHref,
+  whatsappHref,
+} from '../../data/site'
 import './Footer.css'
 
 const extraCategoryLinks = services.filter((service) =>
@@ -93,7 +101,21 @@ export function Footer() {
                 {siteConfig.address}
               </a>
             </li>
+            <li>
+              <a
+                className="footer__link"
+                href={whatsappHref(
+                  siteConfig.whatsapp,
+                  `Hi ${siteConfig.name}, I would like to know more about your listings.`,
+                )}
+                target="_blank"
+                rel="noreferrer"
+              >
+                WhatsApp {siteConfig.whatsapp}
+              </a>
+            </li>
             <li className="footer__text">{siteConfig.hours}</li>
+            <li className="footer__text">{siteConfig.serviceArea}</li>
           </ul>
         </div>
       </Container>
@@ -103,9 +125,7 @@ export function Footer() {
           <p className="footer__text">
             © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
           </p>
-          <p className="footer__text">
-            RERA registration pending · Bengaluru, Karnataka
-          </p>
+          <p className="footer__text">RERA registration pending · Kengeri, Bangalore</p>
         </Container>
       </div>
     </footer>

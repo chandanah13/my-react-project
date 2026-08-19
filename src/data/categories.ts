@@ -16,9 +16,9 @@ export interface CategoryConfig {
 }
 
 /**
- * The backend property type enum is Apartment | Villa | Plot | Commercial, so land parcels and
- * empty sites both arrive as `Plot`. They are separated here by looking for land wording in the
- * listing, which keeps the API contract untouched.
+ * Land parcels are stored with propertyType `Land`. Older listings were created before that type
+ * existed and arrive as `Plot`, so land wording in the listing is used as a fallback to keep them
+ * in the right category.
  */
 const landKeywords = ['land', 'farm', 'agricultur', 'acre', 'estate', 'orchard']
 
@@ -36,10 +36,10 @@ export const categories: CategoryConfig[] = [
     shortLabel: 'Land',
     blurb: 'Agricultural, converted and farmhouse parcels with clean revenue records.',
     description:
-      'Acreage on the outskirts of Bengaluru — agricultural, converted and farmhouse land with verified survey numbers, clear titles and road access.',
+      'Acreage in and around Bangalore South and Bangalore West — agricultural, converted and farmhouse land with verified survey numbers, clear titles and road access.',
     image:
       'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=70',
-    propertyTypes: ['Plot'],
+    propertyTypes: ['Land'],
     showRoomFacts: false,
   },
   {
@@ -60,7 +60,7 @@ export const categories: CategoryConfig[] = [
     shortLabel: 'Buildings',
     blurb: 'Apartments, villas and commercial buildings, ready to move in.',
     description:
-      'Apartments, villas, independent houses and commercial buildings across Bengaluru — ready to move in or already generating rental income.',
+      'Apartments, villas, independent houses and commercial buildings across Bangalore South and Bangalore West — ready to move in or already generating rental income.',
     image:
       'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=70',
     propertyTypes: ['Apartment', 'Villa', 'Commercial'],
@@ -72,6 +72,9 @@ export const getCategory = (slug: string): CategoryConfig | undefined =>
   categories.find((category) => category.slug === slug)
 
 export const categoryOf = (property: Property): CategorySlug => {
+  if (property.type === 'Land') {
+    return 'land'
+  }
   if (property.type !== 'Plot') {
     return 'buildings'
   }

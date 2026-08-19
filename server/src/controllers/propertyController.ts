@@ -2,11 +2,12 @@ import {
   createProperty as createPropertyRecord,
   deleteProperty as deletePropertyRecord,
   getPropertyByIdOrSlug,
+  getPropertyStats,
   listProperties,
   setPropertyFlag,
   updateProperty as updatePropertyRecord,
 } from '../services/propertyService.js'
-import { uploadPropertyImages } from '../services/cloudinaryService.js'
+import { deletePropertyImage, uploadPropertyImages } from '../services/cloudinaryService.js'
 import { ApiError } from '../utils/apiError.js'
 import { sendSuccess } from '../utils/apiResponse.js'
 import { asyncHandler } from '../utils/asyncHandler.js'
@@ -48,6 +49,11 @@ export const getAdminProperties = asyncHandler(async (req, res) => {
   return sendSuccess(res, items, { total, page, limit })
 })
 
+export const getAdminStats = asyncHandler(async (_req, res) => {
+  const stats = await getPropertyStats()
+  return sendSuccess(res, stats)
+})
+
 export const getAdminProperty = asyncHandler(async (req, res) => {
   const property = await getPropertyByIdOrSlug(idParam(req.params), false)
   return sendSuccess(res, property)
@@ -80,6 +86,17 @@ export const setFeatured = (featured: boolean) =>
     const property = await setPropertyFlag(idParam(req.params), 'featured', featured)
     return sendSuccess(res, property)
   })
+
+export const deleteImage = asyncHandler(async (req, res) => {
+  const { publicId } = (req.body ?? {}) as { publicId?: string }
+
+  if (!publicId) {
+    throw ApiError.badRequest('publicId is required')
+  }
+
+  await deletePropertyImage(publicId)
+  return sendSuccess(res, { publicId, deleted: true })
+})
 
 export const uploadImages = asyncHandler(async (req, res) => {
   const files = (req.files as Express.Multer.File[] | undefined) ?? []
