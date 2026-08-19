@@ -175,3 +175,26 @@ export const setPropertyFlag = async (
   await property.save()
   return property
 }
+
+export interface PropertyStats {
+  total: number
+  land: number
+  plots: number
+  commercial: number
+  published: number
+  unpublished: number
+  featured: number
+}
+
+export const getPropertyStats = async (): Promise<PropertyStats> => {
+  const [total, land, plots, commercial, published, featured] = await Promise.all([
+    Property.countDocuments({}),
+    Property.countDocuments({ propertyType: 'Land' }),
+    Property.countDocuments({ propertyType: 'Plot' }),
+    Property.countDocuments({ propertyType: 'Commercial' }),
+    Property.countDocuments({ published: true }),
+    Property.countDocuments({ featured: true }),
+  ])
+
+  return { total, land, plots, commercial, published, unpublished: total - published, featured }
+}

@@ -2,6 +2,7 @@ import {
   createProperty as createPropertyRecord,
   deleteProperty as deletePropertyRecord,
   getPropertyByIdOrSlug,
+  getPropertyStats,
   listProperties,
   setPropertyFlag,
   updateProperty as updatePropertyRecord,
@@ -46,6 +47,11 @@ export const getAdminProperties = asyncHandler(async (req, res) => {
   const query = parseQuery(req.query)
   const { items, total, page, limit } = await listProperties(query)
   return sendSuccess(res, items, { total, page, limit })
+})
+
+export const getAdminStats = asyncHandler(async (_req, res) => {
+  const stats = await getPropertyStats()
+  return sendSuccess(res, stats)
 })
 
 export const getAdminProperty = asyncHandler(async (req, res) => {

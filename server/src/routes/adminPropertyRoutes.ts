@@ -5,6 +5,7 @@ import {
   deleteProperty,
   getAdminProperties,
   getAdminProperty,
+  getAdminStats,
   setFeatured,
   setPublished,
   updateProperty,
@@ -23,6 +24,7 @@ adminPropertyRoutes.get('/', getAdminProperties)
 adminPropertyRoutes.post('/', validate(createPropertySchema), createProperty)
 adminPropertyRoutes.post('/images', uploadImages, uploadImagesController)
 adminPropertyRoutes.delete('/images', deleteImage)
+adminPropertyRoutes.get('/stats', getAdminStats)
 adminPropertyRoutes.get('/:id', getAdminProperty)
 adminPropertyRoutes.put('/:id', validate(updatePropertySchema), updateProperty)
 adminPropertyRoutes.delete('/:id', deleteProperty)

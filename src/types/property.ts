@@ -24,6 +24,8 @@ export interface ApiProperty {
   listingType: ListingType
   status: PropertyStatus
   areaSqft: number
+  dimensions: string
+  floors: number
   bedrooms: number
   bathrooms: number
   furnishing: Furnishing
@@ -65,6 +67,8 @@ export interface Property {
   bedrooms: number
   bathrooms: number
   areaSqft: number
+  dimensions: string
+  floors: number
   furnishing: Furnishing
   possession: string
   description: string

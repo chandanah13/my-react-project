@@ -30,6 +30,8 @@ export const createPropertySchema = z.object({
   listingType: z.enum(listingTypes),
   status: z.enum(propertyStatuses).optional(),
   areaSqft: z.number().nonnegative(),
+  dimensions: z.string().optional(),
+  floors: z.number().int().nonnegative().optional(),
   bedrooms: z.number().int().nonnegative().optional(),
   bathrooms: z.number().int().nonnegative().optional(),
   furnishing: z.enum(furnishings).optional(),

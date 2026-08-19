@@ -18,6 +18,8 @@ export const toProperty = (item: ApiProperty): Property => ({
   bedrooms: item.bedrooms,
   bathrooms: item.bathrooms,
   areaSqft: item.areaSqft,
+  dimensions: item.dimensions ?? '',
+  floors: item.floors ?? 0,
   furnishing: item.furnishing,
   possession: item.possession,
   description: item.description,

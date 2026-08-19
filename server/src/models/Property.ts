@@ -31,6 +31,10 @@ export interface PropertyAttrs {
   listingType: ListingType
   status: PropertyStatus
   areaSqft: number
+  /** Plot/lot frontage x depth, e.g. "30 x 40 ft". */
+  dimensions?: string
+  /** Number of floors in a building. */
+  floors?: number
   bedrooms: number
   bathrooms: number
   furnishing: Furnishing
@@ -73,6 +77,8 @@ const propertySchema = new Schema<PropertyAttrs>(
     listingType: { type: String, required: true, enum: listingTypes },
     status: { type: String, required: true, enum: propertyStatuses },
     areaSqft: { type: Number, required: true, min: 0 },
+    dimensions: { type: String, default: '', trim: true },
+    floors: { type: Number, default: 0, min: 0 },
     bedrooms: { type: Number, default: 0, min: 0 },
     bathrooms: { type: Number, default: 0, min: 0 },
     furnishing: { type: String, enum: furnishings, default: 'Unfurnished' },

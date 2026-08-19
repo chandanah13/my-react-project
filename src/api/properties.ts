@@ -61,6 +61,21 @@ export const fetchAdminProperties = async (
   return data
 }
 
+export interface AdminStats {
+  total: number
+  land: number
+  plots: number
+  commercial: number
+  published: number
+  unpublished: number
+  featured: number
+}
+
+export const fetchAdminStats = async (token: string, signal?: AbortSignal): Promise<AdminStats> => {
+  const { data } = await request<AdminStats>('/admin/properties/stats', { token, signal })
+  return data
+}
+
 export const fetchAdminProperty = async (
   token: string,
   id: string,
