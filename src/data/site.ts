@@ -30,14 +30,18 @@ export const socialLinks: SocialLink[] = [
 export const siteConfig = {
   name: 'Sri Krishna Real Estate',
   shortName: 'SKRE',
-  tagline: 'Land · Sites · Buildings — since 1998',
+  tagline: 'Land · Empty Sites · Buildings — since 2012',
   description:
-    'Sri Krishna Real Estate helps families, farmers and businesses buy and sell land, empty sites and buildings across Bengaluru and around Karnataka — with clear titles, fair pricing and complete paperwork support.',
-  phone: '+91 98450 12345',
-  email: 'hello@srikrishnarealestate.in',
-  address: '#42, 3rd Cross, Jayanagar 4th Block, Bengaluru 560011',
-  shortAddress: 'Jayanagar 4th Block, Bengaluru',
-  hours: 'Mon – Sat, 9:30 AM to 7:00 PM',
+    'Sri Krishna Real Estate helps families and businesses buy and sell land, empty sites and buildings across Bangalore South and Bangalore West — with clear titles, fair pricing and complete paperwork support.',
+  phone: '+91 8310369797',
+  whatsapp: '+91 8310369797',
+  email: 'premrajact@gmail.com',
+  address:
+    'No. 1, Aradhya Arcade, KNS Aradhya Layout, Kommagatta Village, Kommagatta Main Road, Kengeri, Bangalore – 560060',
+  shortAddress: 'Kengeri, Bangalore',
+  hours: 'Monday to Sunday, 8:00 AM to 8:00 PM',
+  serviceArea: 'Serving Bangalore South & Bangalore West',
+  established: 2012,
 } as const
 
 export interface TrustItem {
@@ -50,13 +54,12 @@ export const trustItems: TrustItem[] = [
   {
     title: 'Trusted & Transparent',
     description:
-      'Twenty-seven years of documented deals, honest pricing and no hidden brokerage on either side.',
+      'Documented deals, honest pricing and no hidden brokerage on either side since 2012.',
     icon: '🤝',
   },
   {
     title: 'Prime Locations',
-    description:
-      'Handpicked land, sites and buildings along Bengaluru’s fastest growing corridors and ring roads.',
+    description: 'Handpicked land, sites and buildings across Bangalore South and Bangalore West.',
     icon: '📍',
   },
   {
@@ -143,7 +146,10 @@ export const whyUsPoints = [
 
 export const businessStats = [
   { value: '1,200+', label: 'Deals closed' },
-  { value: '27', label: 'Years in the market' },
+  {
+    value: `${new Date().getFullYear() - 2012}+`,
+    label: 'Years in the market',
+  },
   { value: '850+', label: 'Happy families' },
   { value: '4.8/5', label: 'Client rating' },
 ]

@@ -25,15 +25,15 @@ export function About() {
           <SectionHeading
             align="left"
             eyebrow="About us"
-            title="Bengaluru’s neighbourhood property advisors since 1998"
+            title="Sri Krishna Real Estate — serving Bangalore South & Bangalore West since 2012"
             description={siteConfig.description}
           />
 
           <p className="about__text">
-            What began as a single desk in Jayanagar is today a full-service agency handling land
-            parcels on the city’s outskirts, approved residential and commercial sites, and ready
-            buildings across Bengaluru. Every listing on this site is visited by our team and
-            checked for title, khata and encumbrance before it is published.
+            From our office in Kengeri we handle land parcels, approved residential and commercial
+            sites, and ready buildings across Bangalore South and Bangalore West. Every listing on
+            this site is visited by our team and checked for title, khata and encumbrance before it
+            is published.
           </p>
 
           <div className="about__actions">
