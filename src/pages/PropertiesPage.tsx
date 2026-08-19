@@ -68,7 +68,7 @@ export function PropertiesPage() {
           <p className="properties-page__eyebrow">Properties</p>
           <h1 className="properties-page__title">Every listing we are handling right now</h1>
           <p className="properties-page__lead">
-            Apartments, villas, plots and commercial spaces across Bengaluru — each one title-checked
+            Apartments, villas, plots and commercial spaces across Bangalore South and Bangalore West — each one title-checked
             and visited by our team before it goes live.
           </p>
         </Container>

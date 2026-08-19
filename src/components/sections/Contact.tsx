@@ -28,13 +28,13 @@ export function Contact() {
               <a
                 className="contact__value"
                 href={whatsappHref(
-                  siteConfig.phone,
+                  siteConfig.whatsapp,
                   `Hi ${siteConfig.name}, I would like to know more about your listings.`,
                 )}
                 target="_blank"
                 rel="noreferrer"
               >
-                Chat with us
+                {siteConfig.whatsapp}
               </a>
             </li>
             <li>
@@ -57,6 +57,10 @@ export function Contact() {
             <li>
               <span className="contact__label">Hours</span>
               <span className="contact__value">{siteConfig.hours}</span>
+            </li>
+            <li>
+              <span className="contact__label">Service area</span>
+              <span className="contact__value">Bangalore South &amp; Bangalore West</span>
             </li>
           </ul>
 

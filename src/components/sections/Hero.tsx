@@ -13,7 +13,7 @@ export function Hero() {
           <p className="hero__eyebrow">{siteConfig.tagline}</p>
           <h1 className="hero__title">
             Find the right <span className="hero__title-accent">land, site or building</span> in
-            Bengaluru
+            Bangalore South &amp; West
           </h1>
           <p className="hero__lead">{siteConfig.description}</p>
 
@@ -28,7 +28,7 @@ export function Hero() {
 
           <ul className="hero__points">
             <li>Clear titles &amp; verified documents</li>
-            <li>27 years in the Bengaluru market</li>
+            <li>Serving Bangalore South &amp; Bangalore West since 2012</li>
             <li>Registration &amp; loan support</li>
           </ul>
         </div>
